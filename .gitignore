@@ -3,4 +3,5 @@ __pycache__/
 .venv/
 .env
 attaralii.db
+test_attaralii.db
 .pytest_cache/
