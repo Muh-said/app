@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, JSON, String
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, JSON, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .database import Base
@@ -37,7 +37,7 @@ class Product(Base):
     name: Mapped[str] = mapped_column(String(180), index=True)
     audience: Mapped[str] = mapped_column(String(20), default="all")
     prices_json: Mapped[dict] = mapped_column(JSON)
-    image_asset: Mapped[str] = mapped_column(String(255), default="")
+    image_asset: Mapped[str] = mapped_column(Text, default="")
     accent: Mapped[int] = mapped_column(Integer, default=0xFFA58B67)
     is_available: Mapped[bool] = mapped_column(Boolean, default=True)
     view_count: Mapped[int] = mapped_column(Integer, default=0)

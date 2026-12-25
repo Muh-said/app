@@ -5,6 +5,7 @@ import jwt
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from .config import settings
@@ -73,6 +74,13 @@ def _ensure_admin(db: Session) -> None:
 def startup() -> None:
     settings.validate()
     Base.metadata.create_all(bind=engine)
+    if settings.database_url.startswith("postgres"):
+        with engine.begin() as connection:
+            connection.execute(
+                text(
+                    "ALTER TABLE products ALTER COLUMN image_asset TYPE TEXT"
+                )
+            )
     db = next(get_db())
     try:
         _ensure_admin(db)
