@@ -23,9 +23,15 @@ services:
         sync: false
       - key: SMS_MODE
         value: real
+      - key: SMS_PROVIDER
+        value: eskiz
       - key: SMS_API_URL
+        value: https://notify.eskiz.uz/api/message/sms/send
+      - key: SMS_AUTH_URL
+        value: https://notify.eskiz.uz/api/auth/login
+      - key: SMS_EMAIL
         sync: false
-      - key: SMS_API_TOKEN
+      - key: SMS_PASSWORD
         sync: false
       - key: SMS_SENDER
         value: AttarAlii
